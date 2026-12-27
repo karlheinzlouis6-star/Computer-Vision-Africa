@@ -155,14 +155,12 @@ What You’ll Learn at Computer Vision Africa:
 📅 Duration: 3 months (25th Jan – 2nd April 2027)
 💰 Cost: Free
 🎯 Who can join: Anyone passionate about AI and innovation
-👉 Register before Jan 21st, 2027: https://lnkd.in/dFKQ7nnr
+Registration details and deadline are awaiting confirmation.
 👥 Join our community: https://lnkd.in/eN8qzGSc
 
 Big thank you to our sponsors iClearer and MealLensAI.`,
     image: "/events/cva-1-0-bootcamp.png",
-    ctaLabel: "Register Before Jan 21, 2027",
-    ctaHref: "https://lnkd.in/dFKQ7nnr",
-    external: true,
+    ctaLabel: "Registration details", ctaHref: "/bootcamp#register",
   },
   {
     id: "ann-2",
@@ -173,7 +171,6 @@ Big thank you to our sponsors iClearer and MealLensAI.`,
 
 We’re thrilled to share that our upcoming 3-Month FREE AI Bootcamp (CVA 1.0) has received 2,700+ registrations from 80+ countries around the world in just 3 days!
 
-If you haven't registered yet, don't miss out on this opportunity!
 
 Topics to Be Covered:
 1. 🧠 AI, Neural Networks and Deep Learning Mathematics
@@ -186,10 +183,7 @@ Topics to Be Covered:
 8. 🖥️ Setting Up Your Own AI Servers
 
 📅 Bootcamp Dates: January 25 – April 2, 2027
-⏳ Application Deadline: January 20, 2027
-
-🔗 REGISTER HERE:
-https://forms.gle/NWeiZxiYfGhGkbpc6
+Registration details and deadline are awaiting confirmation.
 
 Join our community: https://chat.whatsapp.com/BIOmpWqVgRyAe7JtoMmonG?mode=gi_t
 
@@ -200,9 +194,7 @@ Computer Vision Africa (CVA) 🚀
 
 #ComputerVisionAfrica #CVA10 #AIBootc`,
     image: "/events/cva-1-0-registrations.jpg",
-    ctaLabel: "Register Now",
-    ctaHref: "https://forms.gle/NWeiZxiYfGhGkbpc6",
-    external: true,
+    ctaLabel: "Registration details", ctaHref: "/bootcamp#register",
   },
 ];
 
