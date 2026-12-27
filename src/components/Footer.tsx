@@ -2,8 +2,8 @@ import Image from "next/image";
 
 export function Footer() {
   return (
-    <footer className="bg-black px-6 py-12 text-white md:px-14 lg:px-20">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 sm:flex-row">
+    <footer className="bg-[#062C24] px-6 py-12 text-white md:px-14 lg:px-20">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 lg:flex-row">
         <a
           href="#"
           aria-label="Computer Vision Africa home"
@@ -19,6 +19,8 @@ export function Footer() {
         </a>
 
         <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-semibold uppercase tracking-[0.14em] text-white/65">
+          <a href="/bootcamp">Bootcamp</a>
+          <a href="#faq">FAQ</a>
           <a
             href="https://bit.ly/47GDF1Q"
             target="_blank"

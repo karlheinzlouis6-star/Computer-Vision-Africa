@@ -55,17 +55,17 @@ export function GetInTouch() {
             _subject: `CVA Get in Touch: ${selectedRole} — ${name.trim()}`,
             _template: "table",
           }),
-        }
+        },
       );
 
-      if (!res.ok) {
+      if (!res.ok || String((await res.json()).success) !== "true") {
         throw new Error("Could not send email right now.");
       }
 
       setSubmitted(true);
     } catch {
       setError(
-        "Email delivery failed. Please try again or send your message via WhatsApp below."
+        "Email delivery failed. Please try again or send your message via WhatsApp below.",
       );
     } finally {
       setSubmitting(false);
@@ -75,9 +75,9 @@ export function GetInTouch() {
   return (
     <section
       id="contact"
-      className="flex min-h-[85vh] w-full items-center justify-center border-b border-white/10 bg-black px-6 py-24 text-white md:px-14 lg:px-20"
+      className="flex  w-full items-center justify-center border-b border-white/10 bg-[#eaf5ee] px-6 py-24 text-white md:px-14 lg:px-20"
     >
-      <div className="w-full max-w-lg rounded-3xl border border-white/20 bg-[#0d0f12] p-7 text-white shadow-2xl sm:p-9">
+      <div className="w-full max-w-2xl rounded-3xl border border-white/50 bg-[#062C24] p-7 text-white shadow-2xl sm:p-9">
         {submitted ? (
           <div className="py-8 text-center">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
@@ -133,12 +133,13 @@ export function GetInTouch() {
                 {roles.map((role) => (
                   <button
                     key={role}
+                    aria-pressed={selectedRole === role}
                     type="button"
                     onClick={() => setSelectedRole(role)}
                     className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       selectedRole === role
                         ? "border-white bg-white text-black"
-                        : "border-white/20 bg-transparent text-white/75 hover:border-white/50 hover:text-white"
+                        : "border-white/50 bg-transparent text-white/75 hover:border-white/50 hover:text-white"
                     }`}
                   >
                     {role}
@@ -149,31 +150,36 @@ export function GetInTouch() {
               <div className="grid gap-3.5 sm:grid-cols-2">
                 <input
                   id="contact-name"
+                  aria-label="Name"
+                  autoComplete="name"
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Full Name"
-                  className="w-full rounded-xl border border-white/20 bg-black/60 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition-colors focus:border-white"
+                  className="w-full rounded-xl border border-white/50 bg-white/10 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition-colors focus:border-white"
                 />
                 <input
                   id="contact-email"
+                  aria-label="Email"
+                  autoComplete="email"
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email Address"
-                  className="w-full rounded-xl border border-white/20 bg-black/60 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition-colors focus:border-white"
+                  className="w-full rounded-xl border border-white/50 bg-white/10 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition-colors focus:border-white"
                 />
               </div>
 
               <textarea
                 id="contact-message"
+                aria-label="Message"
                 rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="How would you like to collaborate? (Optional)"
-                className="w-full rounded-xl border border-white/20 bg-black/60 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition-colors focus:border-white"
+                className="w-full rounded-xl border border-white/50 bg-white/10 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition-colors focus:border-white"
               />
 
               {error && <p className="text-xs text-red-400">{error}</p>}

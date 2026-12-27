@@ -25,27 +25,14 @@ const partnerLogos = [
 
 export function Partners() {
   return (
-    <section
-      id="partners"
-      className="relative flex w-full items-center overflow-hidden border-b border-white/10 bg-black px-6 py-24 text-white md:px-14 lg:px-20"
-    >
-      {/* Shared dark background image */}
-      <Image
-        src="/partners-terminal-bg.png"
-        alt="Partners Background"
-        fill
-        unoptimized
-        className="object-cover object-center opacity-55"
-      />
-      <div className="absolute inset-0 bg-black/55" />
-
+    <section id="partners" className="tint blockspace px-6">
       <div className="relative z-10 mx-auto w-full max-w-6xl">
         <div className="text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-white/65">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#147A55]">
             Ecosystem
           </p>
           <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Our Partners
+            Partners &amp; sponsors
           </h2>
         </div>
 
@@ -56,8 +43,8 @@ export function Partners() {
               key={logo.name}
               className={`flex h-36 items-center justify-center rounded-2xl border p-6 shadow-xl transition-transform duration-300 hover:scale-[1.03] ${
                 logo.darkTile
-                  ? "border-white/20 bg-black"
-                  : "border-white/20 bg-white"
+                  ? "border-[#d2e5dc] bg-[#062C24]"
+                  : "border-[#d2e5dc] bg-white"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}

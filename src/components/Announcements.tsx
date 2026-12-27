@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
+
 import {
   ArrowUpRight,
   Calendar,
@@ -160,7 +160,8 @@ Registration details and deadline are awaiting confirmation.
 
 Big thank you to our sponsors iClearer and MealLensAI.`,
     image: "/events/cva-1-0-bootcamp.png",
-    ctaLabel: "Registration details", ctaHref: "/bootcamp#register",
+    ctaLabel: "Registration details",
+    ctaHref: "/bootcamp#register",
   },
   {
     id: "ann-2",
@@ -194,7 +195,8 @@ Computer Vision Africa (CVA) 🚀
 
 #ComputerVisionAfrica #CVA10 #AIBootc`,
     image: "/events/cva-1-0-registrations.jpg",
-    ctaLabel: "Registration details", ctaHref: "/bootcamp#register",
+    ctaLabel: "Registration details",
+    ctaHref: "/bootcamp#register",
   },
 ];
 
@@ -206,7 +208,8 @@ const pastEventItems: FeedItem[] = [
     id: "past-29",
     tag: "Workshop",
     date: "12 Sep 2026",
-    title: "Advanced Machine Learning Workshop: From Model Building to Deployment",
+    title:
+      "Advanced Machine Learning Workshop: From Model Building to Deployment",
     summary:
       "Joint Zindi × Computer Vision Africa workshop hosted by Zindi Ambassador Elvis K.A. Nkrumah and facilitated by Daniel Etukudo, walking builders from ML model training through production deployment.",
     image: "/events/past/event-29.png",
@@ -254,7 +257,8 @@ const pastEventItems: FeedItem[] = [
     id: "past-31",
     tag: "Hands-On Session",
     date: "30 Mar 2026",
-    title: "Run AI Coding & Automation Assistants Locally Using Ollama (On CPU)",
+    title:
+      "Run AI Coding & Automation Assistants Locally Using Ollama (On CPU)",
     summary:
       "Practical session with Daniel Etukudo demonstrating how to run Claude-Code, Cursor, and OpenClaw locally using Ollama on CPU with zero API costs.",
     image: "/events/past/event-31.png",
@@ -362,7 +366,8 @@ const pastEventItems: FeedItem[] = [
     id: "past-20",
     tag: "Tutorial",
     date: "21 Dec 2024",
-    title: "Create Flask APIs for AI Models, Dockerize & Host on Trafico Africa",
+    title:
+      "Create Flask APIs for AI Models, Dockerize & Host on Trafico Africa",
     summary:
       "Joint Trafico Africa × CVA tutorial with Mauricio Doniz (CEO, Trafico Africa, Cambridge PhD) and Daniel Etukudo covering Flask APIs, Docker containers, and cloud hosting.",
     image: "/events/past/event-20.png",
@@ -374,7 +379,8 @@ const pastEventItems: FeedItem[] = [
     id: "past-16",
     tag: "Webinar",
     date: "23 Nov 2024",
-    title: "From the 70's to the Future: Evolution of Programming, Tech & the Internet",
+    title:
+      "From the 70's to the Future: Evolution of Programming, Tech & the Internet",
     summary:
       "CVA webinar featuring Daniel Macmullan (Founder & Senior Software Engineer at Focus, USA) and Daniel Etukudo tracing decades of software engineering evolution.",
     image: "/events/past/event-16.png",
@@ -386,7 +392,8 @@ const pastEventItems: FeedItem[] = [
     id: "past-14",
     tag: "Webinar",
     date: "9 Nov 2024",
-    title: "From Classical CV to Vision-Language Models — A Short Story of Computer Vision",
+    title:
+      "From Classical CV to Vision-Language Models — A Short Story of Computer Vision",
     summary:
       "Deep-dive webinar with Johannes Kolbe (AI Engineer at Celebrate Company & Hugging Face Fellow, Germany) and Daniel Etukudo exploring the shift from classical CV to VLMs.",
     image: "/events/past/event-14.png",
@@ -482,7 +489,8 @@ const pastEventItems: FeedItem[] = [
     id: "past-06",
     tag: "Bootcamp",
     date: "13–14 Sep 2023",
-    title: "2-Day Intro to Machine Learning: Build & Deploy a House Price Predictor",
+    title:
+      "2-Day Intro to Machine Learning: Build & Deploy a House Price Predictor",
     summary:
       "End-to-end Python ML bootcamp with Kafayat Ibrahim, Oluwatobi Victor, and host Daniel Etukudo taking learners from data preprocessing to deploying a live ML model.",
     image: "/events/past/event-06.png",
@@ -494,7 +502,8 @@ const pastEventItems: FeedItem[] = [
     id: "past-01",
     tag: "Bootcamp",
     date: "28 Aug – 1 Sep 2023",
-    title: "5-Day Python Programming Bootcamp: Learn Python for Machine Learning",
+    title:
+      "5-Day Python Programming Bootcamp: Learn Python for Machine Learning",
     summary:
       "Five-day daily bootcamp led by Daniel Etukudo and Python Engineer Victor Jacob teaching core Python programming tailored for machine learning.",
     image: "/events/past/event-01.png",
@@ -542,7 +551,8 @@ const pastEventItems: FeedItem[] = [
     id: "past-05",
     tag: "Seminar",
     date: "8 Jul 2023",
-    title: "Computer Vision & Machine Learning: What You Need to Know to Get Started",
+    title:
+      "Computer Vision & Machine Learning: What You Need to Know to Get Started",
     summary:
       "One of CVA's very first community seminars, featuring Igata John (CEO & Founder, Quantum Innovation Technologies) and host Daniel Etukudo.",
     image: "/events/past/event-05.png",
@@ -575,42 +585,31 @@ export function Announcements() {
 
   const closeModal = () => setModalIdx(null);
   const prevItem = () =>
-    setModalIdx((i) => (i === null ? null : (i - 1 + items.length) % items.length));
+    setModalIdx((i) =>
+      i === null ? null : (i - 1 + items.length) % items.length,
+    );
   const nextItem = () =>
     setModalIdx((i) => (i === null ? null : (i + 1) % items.length));
 
   return (
-    <section
-      id="announcements"
-      className="relative flex min-h-screen w-full items-center overflow-hidden border-b border-white/10 bg-black px-6 py-20 text-white md:px-14 lg:px-20"
-    >
+    <section id="announcements" className="relative blockspace px-6 md:px-12">
       {/* Anchor alias so #events links also land here */}
       <div id="events" className="absolute top-0" />
-
-      {/* Full-bleed keynote auditorium background */}
-      <Image
-        src="/announcements-bg.jpg"
-        alt="CVA Announcements and Past Events"
-        fill
-        unoptimized
-        className="object-cover object-center"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-black/85" />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl">
         {/* Header + 2-Tab Pill Switcher */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <h2 className="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl lg:text-5xl">
-              Announcements &amp; Past Events
-            </h2>
+            <h2 className="text-3xl">Community updates</h2>
           </div>
 
-          <div className="relative z-20 inline-flex items-center gap-1 rounded-full border border-white/25 bg-black/55 p-1.5 backdrop-blur-md">
+          <div className="relative z-20 inline-flex w-fit items-center gap-1 rounded-full border border-white/25 bg-[#062C24] p-1.5 backdrop-blur-md">
             <button
+              aria-pressed={tab === "announcements"}
               type="button"
               onClick={() => {
                 setTab("announcements");
+                scrollRef.current?.scrollTo(0, 0);
                 setPageStart(0);
                 setModalIdx(null);
               }}
@@ -623,9 +622,11 @@ export function Announcements() {
               Announcements ({announcementItems.length})
             </button>
             <button
+              aria-pressed={tab === "past"}
               type="button"
               onClick={() => {
                 setTab("past");
+                scrollRef.current?.scrollTo(0, 0);
                 setPageStart(0);
                 setModalIdx(null);
               }}
@@ -654,53 +655,54 @@ export function Announcements() {
             {items.map((item, index) => {
               const inPage = index >= pageStart && index < pageStart + VISIBLE;
               return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setModalIdx(index)}
-                className={`group flex w-[82%] shrink-0 cursor-pointer touch-manipulation snap-center flex-col overflow-hidden rounded-2xl border border-white/20 bg-black/65 text-left backdrop-blur-md transition-all hover:border-white/50 hover:bg-black/75 focus:outline-none md:w-auto md:shrink ${
-                  inPage ? "" : "md:hidden"
-                }`}
-              >
-                {/* Tall Image Preview Area */}
-                <div className="relative h-60 w-full overflow-hidden bg-black/80">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-                  <span className="absolute top-3.5 left-3.5 rounded-full border border-white/15 bg-black/75 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
-                    {item.tag}
-                  </span>
-                  <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90 opacity-0 transition-opacity group-hover:opacity-100">
-                    <Expand className="h-3 w-3" />
-                    Expand
-                  </span>
-                </div>
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setModalIdx(index)}
+                  className={`group flex w-[82%] shrink-0 cursor-pointer touch-manipulation snap-center flex-col overflow-hidden rounded-2xl border border-[#d0ded6] bg-white min-w-0 text-left backdrop-blur-md transition-all hover:border-[#147A55] md:w-auto md:shrink ${
+                    inPage ? "" : "md:hidden"
+                  }`}
+                >
+                  {/* Tall Image Preview Area */}
+                  <div className="relative h-60 w-full overflow-hidden bg-black/80">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.image}
+                      loading="lazy"
+                      alt={item.title}
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                    <span className="absolute top-3.5 left-3.5 rounded-full border border-white/15 bg-black/75 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+                      {item.tag}
+                    </span>
+                    <span className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90 opacity-0 transition-opacity group-hover:opacity-100">
+                      <Expand className="h-3 w-3" />
+                      Expand
+                    </span>
+                  </div>
 
-                {/* Card Body */}
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <div className="inline-flex items-center gap-1.5 text-xs text-white/60">
-                      <Calendar className="h-3.5 w-3.5" />
-                      <span>{item.date}</span>
+                  {/* Card Body */}
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <div className="inline-flex items-center gap-1.5 text-xs text-[#435f55]">
+                        <Calendar className="h-3.5 w-3.5" />
+                        <span>{item.date}</span>
+                      </div>
+                      <h3 className="mt-2.5 font-display text-lg font-bold ">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#435f55]">
+                        {item.summary}
+                      </p>
                     </div>
-                    <h3 className="mt-2.5 font-display text-lg font-bold text-white">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-white/75">
-                      {item.summary}
-                    </p>
-                  </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-white/15 pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-white/90">
-                    <span>View Details</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <div className="mt-5 flex items-center justify-between border-t border-[#d0ded6] pt-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#147A55]">
+                      <span>View Details</span>
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
                   </div>
-                </div>
-              </button>
+                </button>
               );
             })}
           </div>
@@ -708,14 +710,14 @@ export function Announcements() {
           {/* Mobile Scroll Arrows when more than 1 item exists */}
           {items.length > 1 && (
             <div className="mt-5 flex items-center justify-between md:hidden">
-              <span className="font-mono text-xs text-white/65">
+              <span className="font-mono text-xs text-[#435f55]">
                 Swipe or tap arrows ({items.length})
               </span>
               <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => scrollMobile(-1)}
-                  className="inline-flex h-10 w-10 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-white/30 bg-black/60 text-white transition-all hover:border-white hover:bg-white hover:text-black"
+                  className="inline-flex h-10 w-10 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-white/30 bg-[#062C24] text-white transition-all hover:border-white hover:bg-[#147A55]"
                   aria-label="Scroll previous events"
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -723,7 +725,7 @@ export function Announcements() {
                 <button
                   type="button"
                   onClick={() => scrollMobile(1)}
-                  className="inline-flex h-10 w-10 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-white/30 bg-black/60 text-white transition-all hover:border-white hover:bg-white hover:text-black"
+                  className="inline-flex h-10 w-10 cursor-pointer touch-manipulation items-center justify-center rounded-full border border-white/30 bg-[#062C24] text-white transition-all hover:border-white hover:bg-[#147A55]"
                   aria-label="Scroll next events"
                 >
                   <ChevronRight className="h-5 w-5" />
@@ -735,16 +737,16 @@ export function Announcements() {
           {/* Row Navigation Arrows (desktop only) when more than 3 items exist */}
           {items.length > VISIBLE && (
             <div className="mt-7 hidden items-center justify-between md:flex">
-              <span className="font-mono text-xs text-white/65">
-                Showing {pageStart + 1}–{Math.min(pageStart + VISIBLE, items.length)} of{" "}
-                {items.length}
+              <span className="font-mono text-xs text-[#435f55]">
+                Showing {pageStart + 1}–
+                {Math.min(pageStart + VISIBLE, items.length)} of {items.length}
               </span>
               <div className="flex items-center gap-2.5">
                 <button
                   type="button"
                   disabled={!canPrevPage}
                   onClick={() => setPageStart((p) => Math.max(0, p - 1))}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white transition-all hover:border-white hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-30"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#062C24] text-white transition-all hover:border-white hover:bg-[#147A55] disabled:cursor-not-allowed disabled:opacity-30"
                   aria-label="Previous events"
                 >
                   <ChevronLeft className="h-5 w-5" />
@@ -753,11 +755,9 @@ export function Announcements() {
                   type="button"
                   disabled={!canNextPage}
                   onClick={() =>
-                    setPageStart((p) =>
-                      Math.min(items.length - VISIBLE, p + 1)
-                    )
+                    setPageStart((p) => Math.min(items.length - VISIBLE, p + 1))
                   }
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-black/60 text-white transition-all hover:border-white hover:bg-white hover:text-black disabled:cursor-not-allowed disabled:opacity-30"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#062C24] text-white transition-all hover:border-white hover:bg-[#147A55] disabled:cursor-not-allowed disabled:opacity-30"
                   aria-label="Next events"
                 >
                   <ChevronRight className="h-5 w-5" />
@@ -772,8 +772,20 @@ export function Announcements() {
 
       {/* Unified Detail Modal (Image + Full Description + CTA) */}
       {activeItem && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+        <dialog
+          aria-label={activeItem.title}
+          ref={(element) => {
+            if (element) {
+              element.showModal();
+              return () => element.close();
+            }
+          }}
+          onCancel={closeModal}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowRight") nextItem();
+            if (event.key === "ArrowLeft") prevItem();
+          }}
+          className="m-0 max-w-none max-h-none h-dvh w-full fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
           onClick={closeModal}
         >
           {/* Prev Button */}
@@ -792,7 +804,7 @@ export function Announcements() {
           {/* Modal Card */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative grid max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-3xl border border-white/20 bg-[#0d0f12] text-white shadow-2xl md:grid-cols-12"
+            className="relative grid max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-white/20 bg-[#062C24] text-white shadow-2xl md:grid-cols-12"
           >
             <button
               type="button"
@@ -879,7 +891,7 @@ export function Announcements() {
           >
             <ChevronRight className="h-5 w-5" />
           </button>
-        </div>
+        </dialog>
       )}
     </section>
   );
