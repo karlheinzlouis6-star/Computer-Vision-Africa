@@ -30,7 +30,9 @@ export function Navbar() {
       </a>
       <div className="wrap bar">
         <a className="brand" href="#" onClick={() => setOpen(false)}>
-          <Image src="/nav-logo.png" alt="" width={44} height={44} />
+          <span>
+            <Image src="/logo.png" alt="" width={144} height={144} />
+          </span>
           Computer Vision
           <br />
           Africa

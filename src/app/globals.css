@@ -79,8 +79,16 @@ body {
   line-height: 1.06;
   font-size: 17px;
 }
+.brand span {
+  width: 44px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  flex-shrink: 0;
+}
 .brand img {
-  filter: brightness(0.47) sepia(1) hue-rotate(98deg) saturate(3);
+  max-width: none;
+  width: 300%;
+  transform: translate(-33.33%, -19%);
 }
 .bar nav {
   gap: clamp(18px, 2.25vw, 38px);
@@ -257,7 +265,7 @@ body {
     font-size: 13px;
     gap: 5px;
   }
-  .brand img {
+  .brand span {
     width: 31px;
   }
   .bar .action {

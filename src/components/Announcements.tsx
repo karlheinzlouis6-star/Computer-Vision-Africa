@@ -564,6 +564,12 @@ const pastEventItems: FeedItem[] = [
 
 type Tab = "announcements" | "past";
 
+function showDetails(element: HTMLDialogElement | null) {
+  if (element) {
+    element.showModal();
+    return () => element.close();
+  }
+}
 export function Announcements() {
   const [tab, setTab] = useState<Tab>("announcements");
   const [modalIdx, setModalIdx] = useState<number | null>(null);
@@ -774,12 +780,7 @@ export function Announcements() {
       {activeItem && (
         <dialog
           aria-label={activeItem.title}
-          ref={(element) => {
-            if (element) {
-              element.showModal();
-              return () => element.close();
-            }
-          }}
+          ref={showDetails}
           onCancel={closeModal}
           onKeyDown={(event) => {
             if (event.key === "ArrowRight") nextItem();

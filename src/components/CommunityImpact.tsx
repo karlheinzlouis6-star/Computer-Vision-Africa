@@ -4,18 +4,13 @@ import { useEffect, useRef, useState } from "react";
 
 function useCountUp(target: number, active: boolean, duration = 1800) {
   const [count, setCount] = useState(target);
-  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!active) {
-      if (hasAnimatedRef.current) {
-        setCount(0);
-      }
       return;
     }
 
-    hasAnimatedRef.current = true;
     let startTime: number | null = null;
     let rafId: number;
 
@@ -49,7 +44,10 @@ export function CommunityImpact() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
       },
       { threshold: 0.2 },
     );

@@ -16,3 +16,4 @@ RSVP*Form*.csv.zip
 # misc
 .DS_Store
 *.log
+*.tsbuildinfo

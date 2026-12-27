@@ -31,7 +31,7 @@ export function Partners() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#147A55]">
             Ecosystem
           </p>
-          <h2 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
             Partners &amp; sponsors
           </h2>
         </div>
@@ -41,7 +41,7 @@ export function Partners() {
           {partnerLogos.map((logo) => (
             <div
               key={logo.name}
-              className={`flex h-36 items-center justify-center rounded-2xl border p-6 shadow-xl transition-transform duration-300 hover:scale-[1.03] ${
+              className={`flex h-36 items-center justify-center rounded-2xl border p-6 shadow-sm transition-transform duration-300 hover:scale-[1.03] ${
                 logo.darkTile
                   ? "border-[#d2e5dc] bg-[#062C24]"
                   : "border-[#d2e5dc] bg-white"

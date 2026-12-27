@@ -75,7 +75,7 @@ export function Footer() {
           </a>
         </div>
 
-        <p className="text-xs text-white/45">
+        <p className="text-xs text-white/75">
           © {new Date().getFullYear()} Computer Vision Africa
         </p>
       </div>
